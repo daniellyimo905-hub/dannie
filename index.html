@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖 Valentine</title>
+
+<style>
+/* ====== PAGE STYLE ====== */
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  background: #ffe6eb;
+}
+
+/* ====== MAIN BOX ====== */
+#box {
+  position: relative;
+  width: 360px;
+  height: 260px;
+  background: #fff0f5;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  text-align: center;
+  padding-top: 20px;
+}
+
+/* ====== BUTTONS ====== */
+button {
+  padding: 12px 26px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+button:first-of-type {
+  background: #ff4d79;
+  color: white;
+}
+
+#no {
+  position: absolute;
+  left: 200px;
+  top: 170px;
+  background: #ccc;
+}
+
+/* ====== IMAGE ====== */
+img {
+  max-width: 280px;
+  border-radius: 15px;
+  margin-top: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ====== TEXT ====== */
+h2 {
+  color: #d60052;
+}
+</style>
+</head>
+
+<body>
+
+<div id="box">
+  <h2>Do you love me? 😊</h2>
+  <button onclick="yes()">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<script>
+/* ====== NO BUTTON LOGIC ====== */
+const noBtn = document.getElementById("no");
+const box = document.getElementById("box");
+
+function moveNo() {
+  const maxX = box.clientWidth - noBtn.offsetWidth;
+  const maxY = box.clientHeight - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// PC (mouse)
+noBtn.addEventListener("mouseenter", moveNo);
+
+// Phone (touch)
+noBtn.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  moveNo();
+});
+
+/* ====== SIGNATURE ====== */
+function signature(name) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = (hash << 5) - hash + name.charCodeAt(i);
+    hash |= 0;
+  }
+  return "DSN-" + Math.abs(hash);
+}
+
+/* ====== YES ACTION ====== */
+function yes() {
+  const now = new Date().toLocaleString();
+  const sign = signature("Danson");
+
+  document.getElementById("box").innerHTML = `
+    <h2>I love you ❤️<br>Happy Valentine 💐</h2>
+
+    <p style="font-size:18px;color:#b30059;">
+      — <strong>Danson</strong> 💌
+    </p>
+
+    <img src="image.png" alt="Love Image">
+
+    <p style="font-size:13px;color:#555;margin-top:10px;">
+      🕒 ${now}<br>
+      🔐 Signature: <strong>${sign}</strong>
+    </p>
+  `;
+}
+</script>
+
+</body>
+</html>
